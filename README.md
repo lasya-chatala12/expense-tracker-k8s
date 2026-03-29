@@ -37,12 +37,13 @@ expensetracker/
 ├── backend/
 │   ├── server.js
 │   ├── package.json
-│   ├── Dockerfile
-│   └── public/
+│   └── Dockerfile
+|
+│── frontend/
 │       ├── index.html
 │       ├── script.js
 │       └── style.css
-│
+|
 ├── k8s/
 │   ├── backend.yaml
 │   ├── backend-service.yaml
