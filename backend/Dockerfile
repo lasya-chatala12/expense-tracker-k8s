@@ -2,11 +2,12 @@ FROM node:18
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY backend/package*.json ./
 
 RUN npm install
 
-COPY . .
+COPY backend .
+COPY frontend ./frontend
 
 EXPOSE 5050
 
