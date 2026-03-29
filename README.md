@@ -82,7 +82,7 @@ expensetracker/
 ### 1. Clone Repository
 
 ```
-git clone https://github.com/<your-username>/expense-tracker-k8s.git
+git clone https://github.com/lasya-chatala12/expense-tracker-k8s.git
 cd expensetracker
 ```
 
