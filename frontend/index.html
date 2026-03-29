@@ -5,13 +5,15 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h2>Expense Tracker</h2>
-        <input id="amount">
-        <input id="category">
+        <div class="container">
+            <h2>Expense Tracker</h2>
+            <input id="amount" placeholder="Enter Amount">
+            <input id="category" placeholder="Enter Category">
+            <button onclick="addExpense()">Add</button>
 
-        <button onclick="addExpense()">Add</button>
-        <ul id="list"></ul>
-
+            <h3>Total: Rs.<span id="total">0</span></h3>
+            <ul id="list"></ul>
+        </div>
         <script src="script.js"></script>
     </body>
 </html>

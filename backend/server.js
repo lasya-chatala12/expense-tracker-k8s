@@ -1,35 +1,37 @@
-const mongoose=require("mongoose");
-mongoose.connect("mongodb://127.0.0.1:27017/expensetracker")
-  .then(()=>console.log("MongoDB Connected"))
-  .catch(err=>console.log(err));
-const expenseSchema=new mongoose.Schema({
-  amount:Number,
-  category:String
-});
-const express=require("express");
-const cors=require("cors");
+const express = require("express");
+const cors = require("cors");
+const mongoose = require("mongoose");
 
-const app=express();
+const app = express();
+
 app.use(cors());
 app.use(express.json());
 
-let records = [];
+mongoose.connect("mongodb://mongo:27017/expensetracker")
+.then(() => console.log("MongoDB Connected"))
+.catch(err => console.log(err));
 
-app.post("/addExpense", (req, res) => {
-  records.push(req.body);
-  res.send("Added");
+const Expense = mongoose.model("Expense", {
+    amount: Number,
+    category: String
 });
 
-app.get("/getExpenses", (req, res) => {
-  res.json(records);
+app.post("/addExpense", async (req, res) => {
+    const newExpense = new Expense(req.body);
+    await newExpense.save();
+    res.send("Added");
 });
 
-app.delete("/deleteExpense/:id",async (req, res)=>{
-  await Expense.findByIdAndDelete(req.params.id);
-  res.send("Deleted");
+app.get("/getExpenses", async (req, res) => {
+    const data = await Expense.find();
+    res.json(data);
 });
 
-app.listen(5050,()=>{
-    console.log("Server is running on port 5050");
-}
-);
+app.delete("/deleteExpense/:id", async (req, res) => {
+    await Expense.findByIdAndDelete(req.params.id);
+    res.send("Deleted");
+});
+
+app.listen(5050, () => {
+    console.log("Server running on port 5050");
+});
