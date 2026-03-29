@@ -16,9 +16,19 @@ async function loadExpenses(){
     const list=document.getElementById("list");
     list.innerHTML="";
     
-    data.forEach(e => {
-    const li = document.createElement("li");
-    li.innerText = e.amount + " - " + e.category;
+    data.forEach((e, index) => {
+    const li=document.createElement("li");
+    li.innerHTML = `
+    ${e.amount} - ${e.category}
+    <button onclick="deleteExpense(${index})">Delete</button>
+    `;
     list.appendChild(li);
+});
+}
+
+async function deleteExpense(id){
+  await fetch(API+"/deleteExpense/"+id,{
+    method: "DELETE"
   });
+  loadExpenses();
 }
