@@ -1,3 +1,11 @@
+const mongoose=require("mongoose");
+mongoose.connect("mongodb://127.0.0.1:27017/expensetracker")
+  .then(()=>console.log("MongoDB Connected"))
+  .catch(err=>console.log(err));
+const expenseSchema=new mongoose.Schema({
+  amount:Number,
+  category:String
+});
 const express=require("express");
 const cors=require("cors");
 
@@ -14,6 +22,11 @@ app.post("/addExpense", (req, res) => {
 
 app.get("/getExpenses", (req, res) => {
   res.json(records);
+});
+
+app.delete("/deleteExpense/:id",async (req, res)=>{
+  await Expense.findByIdAndDelete(req.params.id);
+  res.send("Deleted");
 });
 
 app.listen(5050,()=>{
