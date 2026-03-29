@@ -1,4 +1,4 @@
-const API = "http://localhost:5050";
+const API = "";
 
 async function addExpense() {
     const amount = document.getElementById("amount").value;
@@ -9,7 +9,7 @@ async function addExpense() {
         return;
     }
 
-    await fetch(API + "/addExpense", {
+    await fetch("/addExpense", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount, category })
@@ -22,7 +22,7 @@ async function addExpense() {
 }
 
 async function loadExpenses() {
-    const res = await fetch(API + "/getExpenses");
+    const res = await fetch("/getExpenses");
     const data = await res.json();
 
     const list = document.getElementById("list");
@@ -47,7 +47,7 @@ async function loadExpenses() {
 }
 
 async function deleteExpense(id) {
-    await fetch(API+"/deleteExpense/"+id,{
+    await fetch("/deleteExpense/"+id,{
         method: "DELETE"
     });
     loadExpenses();

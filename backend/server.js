@@ -22,6 +22,10 @@ app.post("/addExpense", async (req, res) => {
     res.send("Added");
 });
 
+app.get("/", async (req, res) => {
+    res.sendFile(path.join(__dirname, "public/index.html"));
+});
+
 app.get("/getExpenses", async (req, res) => {
     const data = await Expense.find();
     res.json(data);
@@ -35,3 +39,7 @@ app.delete("/deleteExpense/:id", async (req, res) => {
 app.listen(5050, () => {
     console.log("Server running on port 5050");
 });
+
+const path=require("path");
+
+app.use(express.static(path.join(__dirname, "public")));
