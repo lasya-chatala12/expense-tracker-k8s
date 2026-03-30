@@ -37,7 +37,6 @@ expensetracker/
 ├── backend/
 │   ├── server.js
 │   ├── package.json
-│   └── Dockerfile
 |
 │── frontend/
 │       ├── index.html
@@ -50,6 +49,7 @@ expensetracker/
 │   ├── mongo.yaml
 │   └── mongo-service.yaml
 │
+|── Dockerfile
 ├── docker-compose.yml
 ├── README.md
 ```
