@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use(express.static(path.join(__dirname, "frontend")));
+app.use(express.static(path.join(__dirname, "../frontend")));
 
 mongoose.connect("mongodb://mongo:27017/expensetracker")
 .then(() => console.log("MongoDB Connected"))
